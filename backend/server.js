@@ -7,7 +7,7 @@
 
 //Declaração das ferramentas
 const express = require("express");
-const fs = require("fs");
+const fs = require("fs"); //fire system
 const path = require("path");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -23,6 +23,19 @@ app.use(express.json()); //definindo que todos os dados que passarem no body ser
 //chave que vai ser usada no jwt, **explicação no site sobre jwt
 const SECRET_KEY = "123456789"; //normalmente é no arquivo .env que não pode ser vazado
 
+//Local do arquivo (simula BD)
+const localUsuarios = path.join(__dirname, "usuarios.json")
+
+//Função para ler o arquivo usuarios
+const consultarUsuarios = ()=>{
+    const data = fs.readFileSync(localUsuarios, "utf-8") //lê o arquivo localUsuarios no formato utf-8
+    return JSON.parse(data) //Retorna já convertido para json
+}
+
+//Função para gravar dados no arquivo usuarios
+const salvarUsuarios = (users)=>{
+    fs.writeFileSync(localUsuarios, JSON.stringify(users,null,2)) 
+}
 
 app.listen(port,()=>{
     console.log(`Servidor rodando na port http://localhost/${port}`);
